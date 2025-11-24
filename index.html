@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> تجربة ملفات السكورم
+ </title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --primary-light: #5dade2;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Almarai', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #333;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo i {
+            font-size: 3rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .description {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 18px 0;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-bottom: 4px solid transparent;
+            color: #555;
+        }
+        
+        .tab:hover {
+            background-color: #f8f9fa;
+            color: var(--primary);
+        }
+        
+        .tab.active {
+            border-bottom: 4px solid var(--primary);
+            color: var(--primary);
+            background-color: #f8f9fa;
+        }
+        
+        .content-section {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            border-left: 5px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            color: var(--primary);
+        }
+        
+        .badge {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        
+        .badge-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .badge-secondary {
+            background: linear-gradient(135deg, #6c757d, #868e96);
+            color: white;
+        }
+        
+        .badge-accent {
+            background: linear-gradient(135deg, var(--accent), #ff7b7b);
+            color: white;
+        }
+        
+        .specs {
+            margin: 25px 0;
+        }
+        
+        .spec-item {
+            display: flex;
+            margin-bottom: 16px;
+            padding: 14px;
+            background: linear-gradient(to left, #f8f9fa, #ffffff);
+            border-radius: 10px;
+            border-right: 3px solid var(--primary-light);
+            transition: all 0.3s ease;
+        }
+        
+        .spec-item:hover {
+            background: linear-gradient(to left, #e3f2fd, #f0f8ff);
+            transform: translateX(-5px);
+        }
+        
+        .spec-label {
+            font-weight: 700;
+            width: 200px;
+            color: var(--dark);
+            font-size: 1.05rem;
+        }
+        
+        .spec-value {
+            flex: 1;
+            color: #555;
+            font-size: 1.05rem;
+        }
+        
+        .link-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 25px;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .link-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+        
+        .link-button:active {
+            transform: translateY(0);
+        }
+        
+        .link-button i {
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .link-button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255,255,255,0.2), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .link-button:hover::after {
+            transform: translateY(0);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+            color: #666;
+            border-top: 1px solid #eaeaea;
+            background: white;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05);
+        }
+        
+        .version-id {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 36px;
+            font-weight: 700;
+            margin-left: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .spec-item {
+                flex-direction: column;
+            }
+            
+            .spec-label {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3), 0 0 0 0 rgba(52, 152, 219, 0.4); }
+            70% { box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3), 0 0 0 10px rgba(52, 152, 219, 0); }
+            100% { box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3), 0 0 0 0 rgba(52, 152, 219, 0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>
+                        <h1> تجربة ملفات السكورم
+ </h1>
+                      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="tabs">
+            <div class="tab active" data-tab="pair1">النسخة الأساسية</div>
+            <div class="tab" data-tab="pair2">النسخة المتقدمة</div>
+            <div class="tab" data-tab="pair3">النسخة المتكاملة</div>
+        </div>
+        
+        <!-- الزوج الأول -->
+        <div class="content-section active" id="pair1">
+            <div class="card fade-in" id="scorm-basic-12">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-play-circle"></i>
+                        الأساسي - SCORM 1.2
+                        <span class="version-id">1</span>
+                    </h2>
+                    <span class="badge badge-primary">مكتمل/غير مكتمل</span>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">شرط الإكمال:</div>
+                        <div class="spec-value">When the learner has viewed 10 slides of all slides in project (19)</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">التقرير:</div>
+                        <div class="spec-value">Completed/In Completed</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">عند إعادة التشغيل:</div>
+                        <div class="spec-value">Prompt to resume</div>
+                    </div>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1gXV8Uri88LaPehrmjydaXNxHnjWpDnhL/view?usp=sharing" target="_blank" class="link-button pulse">
+                    <i class="fas fa-external-link-alt"></i>
+                    اضغط هنا لفتح ملف SCORM
+                </a>
+            </div>
+            
+            <div class="card fade-in" id="scorm-basic-2004">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-play-circle"></i>
+                        الأساسي - SCORM 2004
+                        <span class="version-id">2</span>
+                    </h2>
+                    <span class="badge badge-primary">مكتمل/غير مكتمل</span>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">شرط الإكمال:</div>
+                        <div class="spec-value">When the learner has viewed 10 slides of all slides in project (19)</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">التقرير:</div>
+                        <div class="spec-value">Completed/In Completed</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">عند إعادة التشغيل:</div>
+                        <div class="spec-value">Prompt to resume</div>
+                    </div>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1cbRJGE1qfDitBrASCkgHvhfHTLIkZXfY/view?usp=sharing" target="_blank" class="link-button">
+                    <i class="fas fa-external-link-alt"></i>
+                    اضغط هنا لفتح ملف SCORM
+                </a>
+            </div>
+        </div>
+        
+        <!-- الزوج الثاني -->
+        <div class="content-section" id="pair2">
+            <div class="card fade-in" id="scorm-advanced-12">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        المتقدم - SCORM 1.2
+                        <span class="version-id">3</span>
+                    </h2>
+                    <span class="badge badge-secondary">ناجح/غير مكتمل</span>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">شرط الإكمال:</div>
+                        <div class="spec-value">When the learner has viewed 70% slides of all slides in project (19)</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">التقرير:</div>
+                        <div class="spec-value">Passed / incomplete</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">عند إعادة التشغيل:</div>
+                        <div class="spec-value">Always resume</div>
+                    </div>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1rjrOZDclVxO5OJv2M8RXC6Y6Ur_KowCk/view?usp=sharing" target="_blank" class="link-button">
+                    <i class="fas fa-external-link-alt"></i>
+                    اضغط هنا لفتح ملف SCORM
+                </a>
+            </div>
+            
+            <div class="card fade-in" id="scorm-advanced-2004">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        المتقدم - SCORM 2004
+                        <span class="version-id">4</span>
+                    </h2>
+                    <span class="badge badge-secondary">ناجح/غير مكتمل</span>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">شرط الإكمال:</div>
+                        <div class="spec-value">When the learner has viewed 70% slides of all slides in project (19)</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">التقرير:</div>
+                        <div class="spec-value">Passed / incomplete</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">عند إعادة التشغيل:</div>
+                        <div class="spec-value">Always resume</div>
+                    </div>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1QZ6nRT2TmLwXCTt_tYt1W23dSu6jIV5T/view?usp=sharing" target="_blank" class="link-button">
+                    <i class="fas fa-external-link-alt"></i>
+                    اضغط هنا لفتح ملف SCORM
+                </a>
+            </div>
+        </div>
+        
+        <!-- الزوج الثالث -->
+        <div class="content-section" id="pair3">
+            <div class="card fade-in" id="scorm-complete-12">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-award"></i>
+                        المتكامل - SCORM 1.2
+                        <span class="version-id">5</span>
+                    </h2>
+                    <span class="badge badge-accent">ناجح/راسب</span>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">شرط الإكمال:</div>
+                        <div class="spec-value">When the learner has viewed 70% slides of all slides in project (19) And When the learner completes a quiz</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">التقرير:</div>
+                        <div class="spec-value">Passed / failed</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">عند إعادة التشغيل:</div>
+                        <div class="spec-value">never resume</div>
+                    </div>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1S2RNaVTMvW9u471TpYuQp-DjUaI9ebW9/view?usp=sharing" target="_blank" class="link-button">
+                    <i class="fas fa-external-link-alt"></i>
+                    اضغط هنا لفتح ملف SCORM
+                </a>
+            </div>
+            
+            <div class="card fade-in" id="scorm-complete-2004">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-award"></i>
+                        المتكامل - SCORM 2004
+                        <span class="version-id">6</span>
+                    </h2>
+                    <span class="badge badge-accent">ناجح/راسب</span>
+                </div>
+                
+                <div class="specs">
+                    <div class="spec-item">
+                        <div class="spec-label">شرط الإكمال:</div>
+                        <div class="spec-value">When the learner has viewed 70% slides of all slides in project (19) And When the learner completes a quiz</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">التقرير:</div>
+                        <div class="spec-value">Passed / failed</div>
+                    </div>
+                    
+                    <div class="spec-item">
+                        <div class="spec-label">عند إعادة التشغيل:</div>
+                        <div class="spec-value">never resume</div>
+                    </div>
+                </div>
+                
+                <a href="https://drive.google.com/file/d/1OblI2D88WC6fM1YQNGaMoXC3tbp7F4ai/view?usp=sharing" target="_blank" class="link-button">
+                    <i class="fas fa-external-link-alt"></i>
+                    اضغط هنا لفتح ملف SCORM
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p> جميع ملفات SCORM جاهزة للاستخدام   </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // إزالة الفعالية من جميع التبويبات
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // إضافة الفعالية للتبويب المحدد
+                    tab.classList.add('active');
+                    
+                    // إخفاء جميع أقسام المحتوى
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // إظهار قسم المحتوى المحدد
+                    const tabId = tab.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    // إضافة تأثير ظهور للبطاقات
+                    const cards = document.querySelectorAll(`#${tabId} .card`);
+                    cards.forEach((card, index) => {
+                        card.style.animationDelay = `${index * 0.2}s`;
+                        card.classList.add('fade-in');
+                    });
+                });
+            });
+            
+            // تأثير النبض للزر الأول
+            setInterval(() => {
+                const pulseElement = document.querySelector('.pulse');
+                pulseElement.classList.toggle('pulse');
+                setTimeout(() => {
+                    pulseElement.classList.toggle('pulse');
+                }, 100);
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
